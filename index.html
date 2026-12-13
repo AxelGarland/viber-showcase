@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Axel Garland — AI Creative Designer Assignment</title>
+  <meta name="claude:search" content="A scrolling showcase site for an AI creative designer assignment. Visitors open three 16-sticker packs, send stickers from a phone chat mock-up with a sticker keyboard, and watch a winter greeting animation on 3D phones in light and dark mode. Bold purple and white, playful die-cut sticker style.">
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/foil.css">
+  <link rel="stylesheet" href="styles/scenes.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <nav class="topnav" aria-label="Sections"><a href="#gift">Packs</a><a href="#chat">Chat</a><a href="#greet">Animation</a><a href="#outro">Download</a></nav>
+  <main>
+    <section id="intro"><div class="intro"><div class="intro__head"><p class="intro__eyebrow">Rakuten Viber · Design assignment</p><h1 class="display intro__title" aria-label="AI Creative Designer"><span class="word-sticker word-sticker--ai" aria-hidden="true" style="--i:0">AI</span> <span class="word-sticker word-sticker--creative" aria-hidden="true" style="--i:1">Creative</span><br class="intro__break"><span class="word-sticker word-sticker--designer" aria-hidden="true" style="--i:2">Designer</span></h1><p class="name-sticker word-sticker" style="--i:3.6"><span class="name-sticker__in">Axel Garland</span></p></div><button class="pick" type="button" aria-label="Pick a pack: give the three packs a shake"><svg class="pick__svg pick__svg--right" viewBox="0 0 300 110" aria-hidden="true"><path class="pick__cut" d="M26 26H196V10L286 55L196 100V84H26Q12 84 12 70V40Q12 26 26 26Z"/><path class="pick__body" d="M26 26H196V10L286 55L196 100V84H26Q12 84 12 70V40Q12 26 26 26Z"/><text class="pick__text" x="106" y="56">PICK A PACK</text></svg><svg class="pick__svg pick__svg--down" viewBox="0 0 220 156" aria-hidden="true"><path class="pick__cut" d="M24 12H196Q210 12 210 26V64Q210 78 196 78H168L110 144L52 78H24Q10 78 10 64V26Q10 12 24 12Z"/><path class="pick__body" d="M24 12H196Q210 12 210 26V64Q210 78 196 78H168L110 144L52 78H24Q10 78 10 64V26Q10 12 24 12Z"/><text class="pick__text" x="110" y="46">PICK A PACK</text></svg></button></div></section>
+    <section id="gift"></section>
+    <section id="chat"></section>
+    <section id="greet"><div class="greet"><h2 class="greet__title" aria-label="Warm winter greetings"><span class="greet__w greet__w--warm" aria-hidden="true"><span class="greet__ch" style="--c:0;--s:-3">W</span><span class="greet__ch" style="--c:1;--s:-2">a</span><span class="greet__ch" style="--c:2;--s:-1">r</span><span class="greet__ch" style="--c:3;--s:0">m</span></span> <span class="greet__w" aria-hidden="true"><span class="greet__ch" style="--c:4;--s:1">w</span><span class="greet__ch" style="--c:5;--s:2">i</span><span class="greet__ch" style="--c:6;--s:3">n</span><span class="greet__ch" style="--c:7;--s:4">t</span><span class="greet__ch" style="--c:8;--s:-4">e</span><span class="greet__ch" style="--c:9;--s:-3">r</span></span> <span class="greet__w" aria-hidden="true"><span class="greet__ch" style="--c:10;--s:-2">g</span><span class="greet__ch" style="--c:11;--s:-1">r</span><span class="greet__ch" style="--c:12;--s:0">e</span><span class="greet__ch" style="--c:13;--s:1">e</span><span class="greet__ch" style="--c:14;--s:2">t</span><span class="greet__ch" style="--c:15;--s:3">i</span><span class="greet__ch" style="--c:16;--s:4">n</span><span class="greet__ch" style="--c:17;--s:-4">g</span><span class="greet__ch" style="--c:18;--s:-3">s</span></span></h2></div></section>
+    <section id="stage"></section>
+    <section id="outro" tabindex="-1"></section>
+  </main>
+</body>
+</html>

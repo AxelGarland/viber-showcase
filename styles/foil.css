@@ -1,0 +1,48 @@
+/* Chromatic foil with a soft purple tint. --lx / --ly (0..1) are the light position, set by src/foil.js. */
+@property --lx { syntax: '<number>'; inherits: true; initial-value: .5; }
+@property --ly { syntax: '<number>'; inherits: true; initial-value: .35; }
+
+.foil[data-tint="pink"] { --base: #D9CCFF; --c1: #F4BCE3; --c2: #C4AEFF; --c3: #BCD4FF; --c4: #F0C8F2; }
+.foil[data-tint="blue"] { --base: #D3D0FF; --c1: #B6CDFF; --c2: #C9B8FF; --c3: #BCEBF7; --c4: #D9C9FF; }
+.foil[data-tint="mint"] { --base: #D6CFFF; --c1: #BDEFDC; --c2: #C8B6FF; --c3: #BED6FF; --c4: #E6CBF3; }
+/* pack themes: fire, ice, mood mix */
+.foil[data-tint="fire"] { --base: #FFB98F; --c1: #FF6B4A; --c2: #FFC857; --c3: #FF8FA0; --c4: #FFDF8A; --shade: 170 40 30; }
+.foil[data-tint="ice"]  { --base: #D2E8FF; --c1: #A8D8FF; --c2: #EAF6FF; --c3: #B7C6FF; --c4: #BDF2EE; --shade: 40 90 170; }
+.foil[data-tint="mood"] { --base: #FFE2EF; --c1: #FFD166; --c2: #8BE8C8; --c3: #AFC0FF; --c4: #FF9EC7; --shade: 120 60 170; }
+
+.foil {
+  position: relative;
+  isolation: isolate;
+  background:
+    /* soft hotspot that follows the light */
+    radial-gradient(80% 55% at calc(var(--lx) * 100%) calc(var(--ly) * 100%), rgb(255 255 255 / .92), rgb(255 255 255 / .35) 28%, rgb(255 255 255 / 0) 55%),
+    /* metallic shadow bands drift against the light */
+    linear-gradient(calc(96deg + var(--lx) * 46deg), transparent 14%, rgb(var(--shade, 84 62 196) / .30) 27%, transparent 40%, transparent 58%, rgb(var(--shade, 84 62 196) / .24) 71%, transparent 85%),
+    /* chromatic bands: they turn as the light moves */
+    conic-gradient(from calc(var(--lx) * 260deg - 40deg) at calc(30% + var(--ly) * 40%) 115%,
+      var(--c1), var(--c2), var(--c3), var(--c4), var(--c1), var(--c3), var(--c2), var(--c4), var(--c1)),
+    var(--base);
+  transition: --lx .5s var(--ease-out), --ly .5s var(--ease-out);
+}
+.foil.foil--idle:not(.is-lit) { animation: foil-idle 12s ease-in-out infinite alternate; }
+@keyframes foil-idle { 0% { --lx: .15; --ly: .2; } 50% { --lx: .7; --ly: .55; } 100% { --lx: .95; --ly: .25; } }
+
+/* specular streak */
+.foil__shine {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .0) 41%, rgb(255 255 255 / .9) 47%, rgb(240 232 255 / .5) 50%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--lx) * 100%) 0;
+  mix-blend-mode: soft-light;
+}
+/* crinkled film + micro sparkle */
+.foil__grain {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .55  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -7.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  background-size: 240px 240px, 160px 160px;
+  background-position: 0 0, calc(var(--lx) * 40px) calc(var(--ly) * 40px);
+  mix-blend-mode: overlay;
+  opacity: .55;
+}

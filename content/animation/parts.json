@@ -1,0 +1,62 @@
+[
+ {
+  "src": "parts/tail_up_v3.png",
+  "x": 107,
+  "y": 284,
+  "w": 29,
+  "h": 56,
+  "rot": 0,
+  "scale": 1,
+  "z": 27
+ },
+ {
+  "src": "parts/body_v2.png",
+  "x": 124,
+  "y": 261,
+  "w": 45,
+  "h": 79,
+  "rot": 0,
+  "scale": 1,
+  "z": 31
+ },
+ {
+  "src": "parts/ear_far_up.png",
+  "x": 138,
+  "y": 238,
+  "w": 14,
+  "h": 13,
+  "rot": 0,
+  "scale": 1,
+  "z": 33
+ },
+ {
+  "src": "parts/head_up_v2.png",
+  "x": 141,
+  "y": 219,
+  "w": 48,
+  "h": 51,
+  "rot": 0,
+  "scale": 1,
+  "z": 34
+ },
+ {
+  "src": "parts/eye_up.png",
+  "x": 158,
+  "y": 240,
+  "w": 6,
+  "h": 10,
+  "rot": 0,
+  "scale": 1,
+  "z": 38
+ },
+ {
+  "src": "parts/ear_near_up.png",
+  "x": 130,
+  "y": 238,
+  "w": 19,
+  "h": 15,
+  "rot": 0,
+  "scale": 1,
+  "z": 45
+ }
+]

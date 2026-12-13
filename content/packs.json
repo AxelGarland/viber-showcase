@@ -1,0 +1,8 @@
+[
+  {"id": "pack-1-character", "name": "Hot Stuff", "line": "These stickers are fire", "tint": "fire", "kind": "Original character",
+   "brief": "A funny little devil with a mischievous streak: smug, dramatic and always up to something. Says what you're thinking, only louder."},
+  {"id": "pack-2-ai-winter", "name": "Cold Snap", "line": "Winter, but make it cozy", "tint": "ice", "kind": "AI-generated collection",
+   "brief": "AI-designed characters for cozy, nostalgic and fun holidays: snowmen, reindeer, Santa and friends, ready for every winter chat."},
+  {"id": "pack-3-mixed", "name": "Mood Mix", "line": "A sticker for every mood", "tint": "mood", "kind": "Mixed styles",
+   "brief": "A sticker for every occasion, from good mornings to getting ghosted, each one in its own style."}
+]
