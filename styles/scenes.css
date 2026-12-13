@@ -1057,3 +1057,17 @@
   .opened__tools .opened__sketches { margin-top: 0; }
   .opened__brief p { min-height: 4.5em; }
 }
+/* phones: the sticker fills the room the stack actually has (a fixed guess at the header left it 114px on a
+   320×568 screen); Design process shares the About row while the text is closed, and the gaps tighten on short screens */
+@media (max-width: 767px) {
+  .stack { container-type: size; }
+  .stack__list { --size: clamp(120px, min(90vw, 100cqh - 64px - 12px - 16px), 420px); } /* 16px clear of the header */
+  .opened__bar:has(.opened__sketches) { grid-template-areas: "title close" "packs views" "brief more"; }
+  .opened__bar:has(.opened__brief[open]) { grid-template-areas: "title close" "packs views" "brief brief" "more more"; }
+  .opened__bar .opened__sketches { justify-self: end; }
+  .opened__bar:has(.opened__brief[open]) .opened__sketches { justify-self: start; }
+}
+@media (max-width: 767px) and (max-height: 740px) {
+  .stack { row-gap: 8px; }
+  .stack__list { margin-bottom: 4px; --size: clamp(120px, min(90vw, 100cqh - 52px - 4px - 16px), 420px); }
+}
