@@ -2,6 +2,7 @@
 // CLI: node scripts/build-manifest.mjs  -> writes content/manifest.json
 import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const SLOTS = 16;
@@ -10,8 +11,11 @@ const IMG = /\.(png|webp|jpe?g|gif)$/i;
 function files(dir) { return existsSync(dir) ? readdirSync(dir) : []; }
 function pad(n) { return String(n).padStart(2, '0'); }
 
-function readPack(root, base, pack) {
-  const dir = join(root, pack.id), names = files(dir), url = f => `${base}${pack.id}/${f}`;
+// version: each image's address carries a short hash of its contents (?v=…), so a replaced sticker reaches
+// browsers that cached the old one at once instead of after the day-long cache
+function readPack(root, base, pack, version) {
+  const dir = join(root, pack.id), names = files(dir);
+  const url = f => `${base}${pack.id}/${f}` + (version ? `?v=${createHash('sha1').update(readFileSync(join(dir, f))).digest('hex').slice(0, 8)}` : '');
   const find = re => names.find(f => re.test(f));
   const stickers = [];
   for (let n = 1; n <= SLOTS; n++) {
@@ -48,13 +52,13 @@ function readAnimation(root, base) {
   };
 }
 
-export function buildManifest(rootDir, base = 'content/') {
+export function buildManifest(rootDir, base = 'content/', { version = false } = {}) {
   const packs = JSON.parse(readFileSync(join(rootDir, 'packs.json'), 'utf8'));
-  return { packs: packs.map(p => readPack(rootDir, base, p)), animation: readAnimation(rootDir, base) };
+  return { packs: packs.map(p => readPack(rootDir, base, p, version)), animation: readAnimation(rootDir, base) };
 }
 
 if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
-  writeFileSync(join(root, 'manifest.json'), JSON.stringify(buildManifest(root), null, 2) + '\n');
+  writeFileSync(join(root, 'manifest.json'), JSON.stringify(buildManifest(root, 'content/', { version: true }), null, 2) + '\n');
   console.log('wrote content/manifest.json');
 }
